@@ -35,7 +35,7 @@ double binom_dist_calculation::binomial_distribution_dot(int n)
     
     if (average_concentration_in_matrix <= 0.0 || average_concentration_in_matrix >= 1.0) 
     {
-        throw std::invalid_argument("Error: average_concentration_in_matrix out of [0, 1]");
+        throw std::invalid_argument("Error: average_concentration_in_matrix out of (0, 1)");
     }
 
     double N_factorial = ln_factorial(N);
