@@ -10,6 +10,7 @@
 #include <QDoubleValidator>
 #include <QMessageBox>
 #include <QVector>
+#include <QLocale>
 
 #include <qwt_plot.h>
 #include <qwt_plot_curve.h>
@@ -27,8 +28,10 @@ MainWindow::MainWindow(QWidget *parent)
     m_editN->setValidator(new QIntValidator(1, 1000000, m_editN));
 
     m_editP = new QLineEdit("0.5", central);
+    m_editP->setLocale(QLocale(QLocale::English, QLocale::UnitedStates)); // добавил локаль для того чтобы нормально воспринимал редакцию с точкой
     auto *pVal = new QDoubleValidator(0.0, 1.0, 6, m_editP);
     pVal->setNotation(QDoubleValidator::StandardNotation);
+    pVal->setLocale(QLocale(QLocale::English, QLocale::UnitedStates)); // добавил локаль для того чтобы нормально воспринимал редакцию с точкой
     m_editP->setValidator(pVal);
 
     m_button = new QPushButton("Построить", central);
@@ -59,7 +62,7 @@ MainWindow::MainWindow(QWidget *parent)
     layout->addWidget(m_plot, 1);
 
     auto *magnifier = new QwtPlotMagnifier(m_plot->canvas());
-    magnifier->setMouseButton(Qt::MidButton);
+    magnifier->setMouseButton(Qt::MiddleButton); // поправил название кнопки (возможно рассинхрон версий qt)
 
     auto *m_panner = new QwtPlotPanner(m_plot->canvas());
     m_panner->setMouseButton(Qt::RightButton);

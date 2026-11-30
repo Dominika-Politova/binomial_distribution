@@ -33,9 +33,9 @@ double binom_dist_calculation::binomial_distribution_dot(int n)
     //    throw std::invalid_argument("Error: n out of [0, N]");
     //}     
     
-    if (average_concentration_in_matrix < 0.0 || average_concentration_in_matrix > 1.0) 
+    if (average_concentration_in_matrix <= 0.0 || average_concentration_in_matrix >= 1.0) 
     {
-        throw std::invalid_argument("Error: average_concentration_in_matrix out of [0, 1]");
+        throw std::invalid_argument("Error: average_concentration_in_matrix out of (0, 1)");
     }
 
     double N_factorial = ln_factorial(N);
@@ -43,9 +43,9 @@ double binom_dist_calculation::binomial_distribution_dot(int n)
     double N_n_factorial = ln_factorial(N-n);
     
     double ln_coef = N_factorial - n_factorial - N_n_factorial;
-    double distrib_dot = N * (std::exp(ln_coef) * pow(average_concentration_in_matrix, n) * pow((1 - average_concentration_in_matrix), (N-n)));
+    double ln_distrib_dot = std::log(N) + ln_coef + n * std::log(average_concentration_in_matrix) + (N-n) * std::log(1 - average_concentration_in_matrix); // теперь не должно быть overflowed
 
-    return distrib_dot;    
+    return std::exp(ln_distrib_dot);    
 }
 
 std::vector<double> binom_dist_calculation::binomial_distribution()
