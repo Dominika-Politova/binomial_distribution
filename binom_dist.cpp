@@ -43,7 +43,7 @@ double binom_dist_calculation::binomial_distribution_dot(int n)
     double N_n_factorial = ln_factorial(N-n);
     
     double ln_coef = N_factorial - n_factorial - N_n_factorial;
-    double distrib_dot = N * (std::exp(ln_coef) * pow(average_concentration_in_matrix, n) * pow((1 - average_concentration_in_matrix), (N-n)));
+    double distrib_dot = N * (std::exp(ln_coef) * pow(average_concentration_in_matrix, n) * pow((1 - average_concentration_in_matrix), (N-n))); // std::exp overflowed
 
     return distrib_dot;    
 }
